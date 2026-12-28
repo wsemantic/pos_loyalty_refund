@@ -78,8 +78,9 @@
 
 @media print {
     /* Browser extensions attach their widgets to <html>, outside <body>, where Odoo's own
-       print rules don't reach: they end up below the receipt and force a blank second page. */
-    html > *:not(head):not(body) {
+       print rules don't reach: they end up below the receipt and force a blank second page.
+       The dummy ids only raise specificity, since some extensions style theirs with !important. */
+    html > *:not(head):not(body):not(#wsem#wsem#wsem) {
         display: none !important;
     }
 
